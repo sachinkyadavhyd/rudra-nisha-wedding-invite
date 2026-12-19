@@ -550,44 +550,63 @@
     });
   }
 
+  let bgmInitialized = false;
+
   function setupBgm() {
+    if (bgmInitialized) return;
     const audio = document.getElementById('bgm-audio');
     const toggleBtn = document.getElementById('bgm-toggle');
     if (!audio || !toggleBtn) return;
+    bgmInitialized = true;
 
     audio.volume = 0.72;
     let userPaused = false;
+    let unlocked = false;
+
+    const unlockEvents = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown', 'wheel'];
+
+    function removeUnlockListeners() {
+      unlocked = true;
+      unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstGesture, true));
+    }
 
     function syncButton() {
       const playing = !audio.paused && !audio.ended;
       toggleBtn.classList.toggle('is-playing', playing);
+      toggleBtn.classList.toggle('needs-tap', !playing && !userPaused);
       toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      if (playing && !unlocked) removeUnlockListeners();
     }
 
     audio.addEventListener('play', syncButton);
+    audio.addEventListener('playing', syncButton);
     audio.addEventListener('pause', syncButton);
     audio.addEventListener('ended', syncButton);
 
     function tryPlay() {
       if (userPaused) return;
       const p = audio.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {});
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          syncButton();
+          removeUnlockListeners();
+        }).catch(() => {
+          syncButton();
+        });
       }
     }
 
-    // Attempt autoplay on load; if blocked by browser policy, unlock on first gesture
-    tryPlay();
-
-    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
     function onFirstGesture(e) {
       if (e.target.closest('#bgm-toggle')) return;
       tryPlay();
-      if (!audio.paused) {
-        unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstGesture, true));
-      }
     }
+
     unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+
+    // Try immediately, on canplay, and on pageshow
+    tryPlay();
+    audio.addEventListener('canplay', tryPlay, { once: true });
+    window.addEventListener('pageshow', tryPlay);
 
     toggleBtn.addEventListener('click', () => {
       if (audio.paused) {
@@ -595,10 +614,13 @@
         tryPlay();
       } else {
         userPaused = true;
+        toggleBtn.classList.remove('needs-tap');
         audio.pause();
       }
     });
   }
+
+  setupBgm();
 
   document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);

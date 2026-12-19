@@ -83,6 +83,23 @@ html[data-lang="gu"] body {
   color: #fef3c7;
 }
 
+.bgm-tap-hint {
+  font-family: 'Cinzel', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  display: none;
+}
+
+.bgm-toggle.needs-tap:not(.is-playing) .bgm-tap-hint {
+  display: inline;
+}
+
+.bgm-toggle.needs-tap:not(.is-playing) {
+  animation: ctaPulse 2.2s ease-in-out infinite;
+}
+
 .bgm-eq {
   display: inline-flex;
   align-items: flex-end;
