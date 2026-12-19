@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rudra &amp; Nisha — Wedding Invitation</title>
+  <meta name="description" content="Cordial wedding invitation of Chi. Rudra &amp; Chi. Nisha — 11th &amp; 12th February 2027 at Crown Palace Resort, Naroli." />
+  <meta property="og:title" content="Rudra &amp; Nisha — Wedding Invitation" />
+  <meta property="og:description" content="Tap to open our interactive wedding invite · 12th Feb 2027 · Crown Palace Resort, Naroli" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <!-- Falling rose & lotus petals canvas overlay -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Language Switcher -->
+  <nav class="lang-switcher" aria-label="Language switcher">
+    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+    <button type="button" class="lang-btn" data-lang="gu">ગુજરાતી</button>
+  </nav>
+
+  <main class="invite-phone-shell" id="invite-root">
+
+    <!-- CARD 1: SHRI GANESH + SHLOKA -->
+    <section class="card card-ganesh" id="card-ganesh">
+      <img src="assets/ganesh-card.jpg?v=3" alt="Shri Ganesh Ji" class="ganesh-bg-img" />
+      <div class="ganesh-shloka-overlay">
+        <p class="shloka-title" id="shloka-title" data-i18n="shlokaTitle"></p>
+        <p class="shloka-verse" id="shloka-verse"></p>
+      </div>
+      <div class="scroll-down-cue" aria-hidden="true">
+        <span data-i18n="scrollCue">Scroll down</span>
+        <span class="cue-arrow">↓</span>
+      </div>
+    </section>
+
+    <!-- CARD 2: TAP-TO-UNROLL SCROLL -->
+    <section class="card card-scroll reveal-card" id="card-scroll">
+      <img src="assets/top-left-peony.png?v=3" alt="" class="art-corner art-tl anim-grow" aria-hidden="true" />
+      <img src="assets/bottom-right-peony.png?v=3" alt="" class="art-corner art-br anim-grow" aria-hidden="true" />
+
+      <div class="scroll-stage">
+        <div class="paper-scroll" id="paper-scroll" role="button" tabindex="0" aria-expanded="false" aria-label="Tap the scroll to open wedding invitation">
+          <!-- Top Wooden Roller -->
+          <img src="assets/scroll-roller.png?v=3" alt="" class="scroll-roller roller-top" aria-hidden="true" />
+
+          <!-- Parchment Body -->
+          <div class="scroll-paper-body">
+            <!-- Monogram RN -->
+            <div class="monogram-wrap" aria-label="RN Monogram">
+              <svg class="rn-monogram" viewBox="0 0 140 110" width="96" height="76">
+                <text x="26" y="76" font-family="'Cinzel', serif" font-weight="700" font-size="68" fill="#5b0d1e" letter-spacing="-4">R</text>
+                <text x="64" y="84" font-family="'Cinzel', serif" font-weight="700" font-size="68" fill="#5b0d1e">N</text>
+                <path d="M98 20 C106 14, 114 16, 112 24 C107 26, 100 24, 98 20 Z" fill="#b87b16" />
+                <path d="M104 28 C113 26, 120 32, 115 38 C109 37, 104 33, 104 28 Z" fill="#b87b16" />
+                <circle cx="24" cy="86" r="4" fill="#b91c1c" />
+                <path d="M23 91 C20 96, 23 100, 27 97 C28 94, 26 91, 23 91 Z" fill="#b87b16" />
+              </svg>
+            </div>
+
+            <!-- Unrolled Content -->
+            <div class="scroll-reveal-content" id="scroll-reveal-content">
+              <p class="scroll-kicker" data-i18n="weddingInvitation"></p>
+              <h1 class="couple-hero-name" data-i18n="groomShort"></h1>
+              <p class="couple-and" data-i18n="andWord"></p>
+              <h1 class="couple-hero-name" data-i18n="brideShort"></h1>
+
+              <a class="date-calendar-btn" id="main-calendar-btn" href="#" target="_blank" rel="noopener noreferrer">
+                <span class="cal-icon" aria-hidden="true">📅</span>
+                <span data-i18n="mainWeddingDate"></span>
+              </a>
+              <p class="cal-hint" data-i18n="tapDateHint"></p>
+              <p class="scroll-venue" data-i18n="venueShort"></p>
+            </div>
+          </div>
+
+          <!-- Bottom Wooden Roller -->
+          <img src="assets/scroll-roller.png?v=3" alt="" class="scroll-roller roller-bottom" aria-hidden="true" />
+
+          <!-- Visual Touch Cue (no reading needed — shows exact tap spot) -->
+          <div class="scroll-touch-cue" id="scroll-touch-cue" aria-hidden="true">
+            <span class="touch-ripple r1"></span>
+            <span class="touch-ripple r2"></span>
+            <span class="touch-target-dot"></span>
+            <svg class="touch-hand-svg" viewBox="0 0 64 64" width="54" height="54">
+              <path d="M27 10 C27 6.5 32.5 6.5 32.5 10 L32.5 27 C34.5 25.5 38 26 39 28.5 C41 27 44.5 27.5 45.5 30.2 C47.5 29 51 30 51 33.5 L51 43 C51 51.5 44.5 57 36 57 L29.5 57 C24.5 57 20.5 54 17.5 49 L12 39.5 C10.3 36.5 14 33.5 16.8 35.8 L22.5 40.5 L22.5 15 C22.5 11.5 27 11.5 27 15 Z"
+                fill="#fffaf0" stroke="#570917" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M27 10 C27 6.5 32.5 6.5 32.5 10 L32.5 26" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 3: PARENTS' REQUEST & COUPLE -->
+    <section class="card card-families reveal-card" id="card-families">
+      <img src="assets/top-left-vine.png?v=3" alt="" class="art-vine-tl anim-drop" aria-hidden="true" />
+      <img src="assets/bottom-right-peony.png?v=3" alt="" class="art-corner art-br anim-grow" aria-hidden="true" />
+
+      <div class="card-inner-center families-content">
+        <p class="deity-grace" data-i18n="deityGrace"></p>
+        <p class="italic-subtitle" data-i18n="groomParentsLine"></p>
+        <h2 class="family-couple-name" data-i18n="groomFull"></h2>
+        <p class="couple-and small-and" data-i18n="sangWord"></p>
+        <h2 class="family-couple-name" data-i18n="brideFull"></h2>
+        <p class="italic-subtitle bride-parents" data-i18n="brideParentsLine"></p>
+        <div class="golden-divider" aria-hidden="true"></div>
+        <p class="auspicious-line" data-i18n="auspiciousLine"></p>
+      </div>
+    </section>
+
+    <!-- CARD 4: THE CELEBRATIONS (HORIZONTAL SWIPE ROW — ONE CARD PER EVENT) -->
+    <section class="card card-celebrations reveal-card" id="card-celebrations">
+      <div class="celebrations-header">
+        <p class="section-eyebrow" data-i18n="celebrationsEyebrow"></p>
+        <h2 class="section-title" data-i18n="celebrationsTitle"></h2>
+        <p class="swipe-hint" data-i18n="swipeEventsHint"></p>
+      </div>
+
+      <div class="carousel-shell">
+        <button type="button" class="carousel-arrow prev" id="events-prev" aria-label="Previous event">‹</button>
+        <div class="events-track" id="events-track" role="region" aria-label="Wedding functions"></div>
+        <button type="button" class="carousel-arrow next" id="events-next" aria-label="Next event">›</button>
+      </div>
+
+      <div class="carousel-dots" id="events-dots" aria-label="Function pages"></div>
+    </section>
+
+    <!-- CARD 7: SEND YOUR WISHES ON WHATSAPP -->
+    <section class="card card-wishes reveal-card" id="card-wishes">
+      <img src="assets/top-left-peony.png?v=3" alt="" class="art-corner art-tl anim-grow" aria-hidden="true" />
+
+      <div class="wishes-container">
+        <p class="section-eyebrow" data-i18n="forCoupleLabel"></p>
+        <h2 class="section-title" data-i18n="wishesTitle"></h2>
+
+        <form id="wishes-form" class="wishes-form">
+          <input type="text" id="wish-name" class="wish-input" required maxlength="60" />
+          <textarea id="wish-message" class="wish-textarea" rows="3" required maxlength="350"></textarea>
+          <button type="submit" class="pill-btn">
+            <span aria-hidden="true">🕊️</span>
+            <span data-i18n="sendWishesBtn"></span>
+          </button>
+        </form>
+
+        <div class="sample-wishes" id="wishes-feed"></div>
+      </div>
+    </section>
+
+    <!-- CARD 8: RSVP -->
+    <section class="card card-rsvp reveal-card" id="card-rsvp">
+      <img src="assets/top-left-peony.png?v=3" alt="" class="art-corner art-tr-flip anim-grow" aria-hidden="true" />
+      <img src="assets/bottom-right-peony.png?v=3" alt="" class="art-corner art-bl-flip anim-grow" aria-hidden="true" />
+
+      <div class="card-inner-center">
+        <p class="italic-subtitle" data-i18n="rsvpQuote1"></p>
+        <p class="italic-subtitle rsvp-q2" data-i18n="rsvpQuote2"></p>
+        <h2 class="rsvp-heading" data-i18n="rsvpHeading"></h2>
+
+        <div class="rsvp-contact-card">
+          <p class="rsvp-person" data-i18n="rsvpPerson"></p>
+          <a href="tel:+919824727729" class="rsvp-phone-link">+91 98247 27729</a>
+          <div class="rsvp-actions">
+            <a href="tel:+919824727729" class="mini-pill-btn" data-i18n="callNowBtn"></a>
+            <a href="https://wa.me/919824727729" target="_blank" rel="noopener noreferrer" class="mini-pill-btn" data-i18n="whatsappBtn"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD 9: VENUE + GOOGLE MAPS -->
+    <section class="card card-venue reveal-card" id="card-venue">
+      <img src="assets/top-right-vine.png?v=3" alt="" class="art-corner art-tr anim-drop" aria-hidden="true" />
+      <img src="assets/venue-bottom-decor.png?v=3" alt="" class="art-venue-bottom anim-rise" aria-hidden="true" />
+
+      <div class="venue-content">
+        <p class="section-eyebrow" data-i18n="venueEyebrow"></p>
+        <h2 class="venue-title" data-i18n="venueName"></h2>
+        <p class="venue-address" data-i18n="venueAddress"></p>
+        <p class="italic-subtitle venue-note" data-i18n="venueNote"></p>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Krown+Palace+Resort+Nava+Faliya+Naroli+Silvassa" target="_blank" rel="noopener noreferrer" class="pill-btn maps-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/>
+            <circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+          <span data-i18n="openMapsBtn"></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FULLSCREEN CELEBRATION MODAL -->
+  <div class="event-modal-backdrop" id="event-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-event-title">
+    <div class="event-modal-card">
+      <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close">✕</button>
+      <div id="modal-event-body"></div>
+    </div>
+  </div>
+
+  <script src="translations.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>
