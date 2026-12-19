@@ -1,6 +1,10 @@
 const TRANSLATIONS = {
   en: {
     pageTitle: 'Rudra & Nisha — Wedding Invitation',
+    coverKicker: 'SHUBH VIVAH INVITATION',
+    coverCouple: 'Rudra & Nisha',
+    coverDateLine: '12th February 2027 · Crown Palace Resort, Naroli',
+    openInviteBtn: 'Open Invitation',
     scrollCue: 'Scroll down',
     shlokaTitle: '|| Shri Ganeshaya Namah ||',
     shlokaVerse: 'Vakratunda Mahakaya Suryakoti Samaprabha | Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada ||',
@@ -85,6 +89,10 @@ const TRANSLATIONS = {
 
   hi: {
     pageTitle: 'रुद्र एवं निशा — विवाह आमंत्रण',
+    coverKicker: 'शुभ विवाह आमंत्रण',
+    coverCouple: 'रुद्र एवं निशा',
+    coverDateLine: '12 फरवरी 2027 · क्राउन पैलेस रिसॉर्ट, नरोली',
+    openInviteBtn: 'आमंत्रण खोलें',
     scrollCue: 'नीचे स्क्रॉल करें',
     shlokaTitle: '॥ श्री गणेशाय नमः ॥',
     shlokaVerse: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥',
@@ -169,6 +177,10 @@ const TRANSLATIONS = {
 
   gu: {
     pageTitle: 'ચિ. રુદ્ર અને ચિ. નિશા — શુભ લગ્ન આમંત્રણ',
+    coverKicker: 'શુભ લગ્ન આમંત્રણ',
+    coverCouple: 'ચિ. રુદ્ર અને ચિ. નિશા',
+    coverDateLine: '૧૨ ફેબ્રુઆરી ૨૦૨૭ · ક્રાઉન પેલેસ રિસોર્ટ, નરોલી',
+    openInviteBtn: 'આમંત્રણ ખોલો',
     scrollCue: 'નીચે સ્ક્રોલ કરો',
     shlokaTitle: '॥ શ્રી ગણેશાય નમઃ ॥',
     shlokaVerse: 'વક્રતુંડ મહાકાય સૂર્યકોટિ સમપ્રભ । નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥',

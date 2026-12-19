@@ -12,21 +12,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
-<body>
+<body class="cover-locked">
   <!-- Falling rose & lotus petals canvas overlay -->
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
+  <!-- Royal Welcome Cover (one tap unlocks music immediately & opens invite) -->
+  <div class="welcome-curtain" id="welcome-curtain" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="welcome-card">
+      <img src="assets/top-left-peony.png?v=3" alt="" class="welcome-floral wf-tl" aria-hidden="true" />
+      <img src="assets/bottom-right-peony.png?v=3" alt="" class="welcome-floral wf-br" aria-hidden="true" />
+
+      <div class="welcome-inner">
+        <div class="welcome-seal" aria-hidden="true">
+          <svg viewBox="0 0 140 110" width="84" height="66">
+            <text x="26" y="76" font-family="'Cinzel', serif" font-weight="700" font-size="66" fill="#fef3c7" letter-spacing="-4">R</text>
+            <text x="64" y="84" font-family="'Cinzel', serif" font-weight="700" font-size="66" fill="#fef3c7">N</text>
+            <path d="M98 20 C106 14, 114 16, 112 24 C107 26, 100 24, 98 20 Z" fill="#fbbf24" />
+            <path d="M104 28 C113 26, 120 32, 115 38 C109 37, 104 33, 104 28 Z" fill="#fbbf24" />
+            <circle cx="24" cy="86" r="4" fill="#f87171" />
+          </svg>
+        </div>
+        <p class="welcome-kicker" data-i18n="coverKicker"></p>
+        <h2 class="welcome-couple" data-i18n="coverCouple"></h2>
+        <p class="welcome-date" data-i18n="coverDateLine"></p>
+        <button type="button" class="enter-invite-btn" id="enter-invite-btn">
+          <span class="enter-btn-icon" aria-hidden="true">💌</span>
+          <span data-i18n="openInviteBtn"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Background Music Audio & Floating Control -->
   <audio id="bgm-audio" src="assets/bgm.mp3?v=1" autoplay loop preload="auto" playsinline></audio>
-  <button type="button" class="bgm-toggle needs-tap" id="bgm-toggle" aria-label="Play or pause wedding music" aria-pressed="false">
+  <button type="button" class="bgm-toggle" id="bgm-toggle" aria-label="Play or pause wedding music" aria-pressed="false">
     <svg class="bgm-note-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M9 18V5l12-2v13"/>
       <circle cx="6" cy="18" r="3"/>
       <circle cx="18" cy="16" r="3"/>
     </svg>
-    <span class="bgm-tap-hint" id="bgm-tap-hint">Tap for music</span>
     <span class="bgm-eq" aria-hidden="true">
       <span class="eq-bar b1"></span>
       <span class="eq-bar b2"></span>
@@ -221,7 +247,7 @@
     </div>
   </div>
 
-  <script src="translations.js?v=6"></script>
-  <script src="app.js?v=8"></script>
+  <script src="translations.js?v=7"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

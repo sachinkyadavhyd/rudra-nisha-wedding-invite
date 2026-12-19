@@ -43,6 +43,158 @@ html[data-lang="gu"] body {
   font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
 }
 
+body.cover-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+/* Royal Welcome Cover (Unlocks BGM on tap) */
+.welcome-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #5c1022 0%, #2a0610 100%);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+  cursor: pointer;
+}
+
+.welcome-curtain.opened {
+  opacity: 0;
+  transform: scale(1.05);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 100svh;
+  background: radial-gradient(circle at center, #781228 0%, #440816 68%, #29040c 100%);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 28px;
+  overflow: hidden;
+}
+
+.welcome-card::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  box-shadow: inset 0 0 0 4px rgba(120, 18, 40, 0.5),
+              inset 0 0 0 5.5px rgba(245, 158, 11, 0.42);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.welcome-floral {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: saturate(1.35) contrast(1.1) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+}
+
+.wf-tl {
+  top: 0;
+  left: 0;
+  width: 52%;
+  max-width: 220px;
+  animation: botanicalSway 7s ease-in-out infinite;
+}
+
+.wf-br {
+  bottom: 0;
+  right: 0;
+  width: 56%;
+  max-width: 240px;
+  animation: botanicalSway 7.5s ease-in-out infinite;
+}
+
+.welcome-inner {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-seal {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(136, 19, 55, 0.95) 0%, rgba(69, 10, 24, 0.98) 100%);
+  border: 2.5px solid #fbbf24;
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.2), 0 12px 32px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  animation: sealGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes sealGlow {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.18), 0 12px 32px rgba(0, 0, 0, 0.45); transform: scale(1); }
+  50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.34), 0 16px 38px rgba(0, 0, 0, 0.55); transform: scale(1.03); }
+}
+
+.welcome-kicker {
+  font-family: 'Cinzel', 'Noto Serif Devanagari', 'Noto Serif Gujarati', serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #fde68a;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.welcome-couple {
+  font-family: 'Cinzel Decorative', 'Cinzel', 'Noto Serif Devanagari', 'Noto Serif Gujarati', serif;
+  font-size: clamp(28px, 7.6vw, 38px);
+  font-weight: 700;
+  color: #fffaf0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.welcome-date {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fcd34d;
+  margin-bottom: 28px;
+}
+
+.enter-invite-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 2px solid #fffaf0;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #29040c;
+  font-family: 'Cinzel', 'Noto Serif Devanagari', 'Noto Serif Gujarati', serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(251, 191, 36, 0.26);
+  animation: enterBtnPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes enterBtnPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(251, 191, 36, 0.26); }
+  50% { transform: scale(1.04); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(251, 191, 36, 0.42); }
+}
+
 /* Canvas Ambient Shimmer & Petals Overlay */
 #petals-canvas {
   position: fixed;
@@ -81,23 +233,6 @@ html[data-lang="gu"] body {
 .bgm-toggle.is-playing {
   background: linear-gradient(135deg, #7d0f24, #570917);
   color: #fef3c7;
-}
-
-.bgm-tap-hint {
-  font-family: 'Cinzel', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  display: none;
-}
-
-.bgm-toggle.needs-tap:not(.is-playing) .bgm-tap-hint {
-  display: inline;
-}
-
-.bgm-toggle.needs-tap:not(.is-playing) {
-  animation: ctaPulse 2.2s ease-in-out infinite;
 }
 
 .bgm-eq {

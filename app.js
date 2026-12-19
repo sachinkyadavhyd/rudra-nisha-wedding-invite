@@ -551,6 +551,7 @@
   }
 
   let bgmInitialized = false;
+  let coverOpened = false;
 
   function setupBgm() {
     if (bgmInitialized) return;
@@ -573,7 +574,6 @@
     function syncButton() {
       const playing = !audio.paused && !audio.ended;
       toggleBtn.classList.toggle('is-playing', playing);
-      toggleBtn.classList.toggle('needs-tap', !playing && !userPaused);
       toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
       if (playing && !unlocked) removeUnlockListeners();
     }
@@ -603,10 +603,34 @@
 
     unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
 
-    // Try immediately, on canplay, and on pageshow
+    // Welcome Cover: single tap opens invite & starts BGM synchronously inside gesture
+    const curtain = document.getElementById('welcome-curtain');
+    function openInviteCover() {
+      if (coverOpened) return;
+      coverOpened = true;
+      userPaused = false;
+      tryPlay();
+      if (curtain) {
+        curtain.classList.add('opened');
+        setTimeout(() => { curtain.hidden = true; }, 680);
+      }
+      document.body.classList.remove('cover-locked');
+      renderShloka(TRANSLATIONS[currentLang]);
+      petalEngine.triggerBurst(4500);
+    }
+
+    if (curtain) {
+      curtain.addEventListener('click', openInviteCover);
+      curtain.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openInviteCover();
+        }
+      });
+    }
+
+    // Also try immediate autoplay in case browser allows it
     tryPlay();
-    audio.addEventListener('canplay', tryPlay, { once: true });
-    window.addEventListener('pageshow', tryPlay);
 
     toggleBtn.addEventListener('click', () => {
       if (audio.paused) {
@@ -614,7 +638,6 @@
         tryPlay();
       } else {
         userPaused = true;
-        toggleBtn.classList.remove('needs-tap');
         audio.pause();
       }
     });
