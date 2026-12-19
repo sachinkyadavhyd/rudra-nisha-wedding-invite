@@ -267,50 +267,6 @@ const TRANSLATIONS = {
 // 9 separate wedding events with authentic Gujarati marriage dress codes + PDF artwork
 const EVENTS_DATA = [
   {
-    id: 'ganesh-sthapana',
-    art: 'assets/art-pomegranate.png?v=3',
-    artPos: 'pos-right-tall',
-    textAlign: 'align-left',
-    themeBg: 'linear-gradient(155deg, #fff3d6 0%, #fde4b4 55%, #f9d193 100%)',
-    themeBorder: '#b45309',
-    dateNum: '11TH',
-    dateNumHi: '11',
-    dateNumGu: '૧૧',
-    dayLine: {
-      en: 'FEB 2027, THURSDAY',
-      hi: 'फरवरी 2027, गुरुवार',
-      gu: 'ફેબ્રુઆરી ૨૦૨૭, ગુરુવાર'
-    },
-    title: {
-      en: 'GANESH STHAPANA',
-      hi: 'गणेश स्थापना',
-      gu: 'ગણેશ સ્થાપના'
-    },
-    desc: {
-      en: 'Invoking Lord Ganesha’s divine blessings to begin our auspicious wedding celebrations',
-      hi: 'मांगलिक विवाह उत्सव के शुभारंभ हेतु विघ्नहर्ता श्री गणेश जी का पावन पूजन',
-      gu: 'સોનેરી અવસરના શુભ આરંભે વિઘ્નહર્તા શ્રી ગણેશજીનું મંગળ સ્થાપન'
-    },
-    time: {
-      en: '10:00 AM onwards',
-      hi: 'प्रातः 10:00 बजे से',
-      gu: 'સવારે ૧૦.૦૦ કલાકે'
-    },
-    venue: {
-      en: 'Crown Palace Resort, Naroli',
-      hi: 'क्राउन पैलेस रिसॉर्ट, नरोली',
-      gu: 'ક્રાઉન પેલેસ રિસોર્ટ, નરોલી'
-    },
-    colors: ['#D97706', '#B91C1C', '#FDE68A'],
-    dressCode: {
-      en: 'Auspicious Saffron, Red & Gold',
-      hi: 'केसरिया, लाल एवं सुनहरा पारंपरिक परिधान',
-      gu: 'કેસરી, લાલ અને ગોલ્ડન પરંપરાગત વસ્ત્રો'
-    },
-    calStart: '20270211T100000',
-    calEnd: '20270211T103000'
-  },
-  {
     id: 'mandap-muhurt',
     art: 'assets/art-pomegranate.png?v=3',
     artPos: 'pos-right-tall',
