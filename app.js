@@ -550,9 +550,60 @@
     });
   }
 
+  function setupBgm() {
+    const audio = document.getElementById('bgm-audio');
+    const toggleBtn = document.getElementById('bgm-toggle');
+    if (!audio || !toggleBtn) return;
+
+    audio.volume = 0.72;
+    let userPaused = false;
+
+    function syncButton() {
+      const playing = !audio.paused && !audio.ended;
+      toggleBtn.classList.toggle('is-playing', playing);
+      toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+
+    audio.addEventListener('play', syncButton);
+    audio.addEventListener('pause', syncButton);
+    audio.addEventListener('ended', syncButton);
+
+    function tryPlay() {
+      if (userPaused) return;
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
+      }
+    }
+
+    // Attempt autoplay on load; if blocked by browser policy, unlock on first gesture
+    tryPlay();
+
+    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    function onFirstGesture(e) {
+      if (e.target.closest('#bgm-toggle')) return;
+      tryPlay();
+      if (!audio.paused) {
+        unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstGesture, true));
+      }
+    }
+    unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+
+    toggleBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        userPaused = false;
+        tryPlay();
+      } else {
+        userPaused = true;
+        audio.pause();
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const initialLang = params.get('lang');
+    setupBgm();
     setupInteractions();
     applyLanguage(initialLang && TRANSLATIONS[initialLang] ? initialLang : 'en');
   });
